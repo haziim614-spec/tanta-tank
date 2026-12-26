@@ -240,7 +240,11 @@ footer .fine{color:#8fb0be;font-size:13px;margin-top:10px}
     </div>
 
     <div class="card">
-      <form id="lead-form" novalidate>
+      <form id="lead-form" method="POST" action="https://formsubmit.co/57e0669d9c13c3dc19f6f9bc5db69a45">
+        <input type="hidden" name="_subject" id="_subject" value="">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" id="_next" value="">
         <div class="grid2">
           <div>
             <label for="name">الاسم</label>
@@ -371,67 +375,28 @@ footer .fine{color:#8fb0be;font-size:13px;margin-top:10px}
     msg.textContent = text;
   }
 
-  form.addEventListener("submit", async function (e) {
-    e.preventDefault();
+  /* التحقق في المتصفح، والإرسال POST عادي على FormSubmit (مش fetch)
+     عشان Cloudflare بتوقف طلبات الـ AJAX من وقت للتاني. */
+  const nextField = document.getElementById("_next");
+  if (nextField) nextField.value = location.origin + location.pathname + "#thanks";
+  const subjField = document.getElementById("_subject");
+  if (subjField) subjField.value = CONFIG.subject;
 
-    const name = form.name.value.trim();
-    const phone = form.phone.value.replace(/[^\d+]/g, "");
-    const area = form.area.value;
-    const tank = form.tank.value || "مش متأكد";
-    const notes = form.notes.value.trim() || "—";
+  if (location.hash === "#thanks") {
+    show("ok", "وصلنا طلبك. هنكلمك في أقرب وقت على الرقم اللي كتبته.");
+  }
 
-    if (name.length < 3) return show("err", "اكتب اسمك الأول.");
-    if (!/^01[0125]\d{8}$/.test(phone)) return show("err", "رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.");
-    if (!area) return show("err", "اختار المنطقة عشان نعرف نغطيها.");
+  form.addEventListener("submit", function (e) {
+    const name = form.elements["name"].value.trim();
+    const phone = form.elements["phone"].value.replace(/[^\d+]/g, "");
+    const area = form.elements["area"].value;
 
-    /* ١) فيه مقدّم وله واتساب: الطلب بيتفتح على واتساب المقدّم جاهز للإرسال */
-    if (hasWa) {
-      const text =
-        "طلب تنظيف خزان مياه - طنطا" + "\n" +
-        "الاسم: " + name + "\n" +
-        "الموبايل: " + phone + "\n" +
-        "المنطقة: " + area + "\n" +
-        "حجم الخزان: " + tank + "\n" +
-        "ملاحظات: " + notes;
-      window.open("https://wa.me/" + CONFIG.providerWhatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-      show("ok", "فتحنا واتساب ومكتوب فيه طلبك. دوس إرسال وهنرد عليك.");
-      return;
-    }
-
-    /* ٢) فيه مقدّم وله إيميل: الطلب بيتبعت على إيميله */
-    /* ٣) مفيش مقدّم لسه: الطلبات بتتجمّع على المستلم المؤقت */
-    const endpoint = hasEmail ? CONFIG.providerEmail : CONFIG.interimInbox;
-    if (!endpoint) return show("err", "الخدمة لسه بتتجهّز. جرّب تاني بعد شوية.");
+    if (name.length < 3) { e.preventDefault(); return show("err", "اكتب اسمك الأول."); }
+    if (!/^01[0125]\d{8}$/.test(phone)) { e.preventDefault(); return show("err", "رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015."); }
+    if (!area) { e.preventDefault(); return show("err", "اختار المنطقة عشان نعرف نغطيها."); }
 
     btn.disabled = true;
     btn.textContent = "بنبعت...";
-
-    try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          _subject: CONFIG.subject,
-          _template: "table",
-          الاسم: name,
-          الموبايل: phone,
-          المنطقة: area,
-          "حجم الخزان": tank,
-          ملاحظات: notes,
-          المصدر: "صفحة طنطا"
-        })
-      });
-      if (!res.ok) throw new Error("bad status " + res.status);
-      const data = await res.json().catch(function () { return {}; });
-      if (String(data.success) === "false") throw new Error(data.message || "rejected");
-      form.reset();
-      show("ok", "وصلنا طلبك. هنكلمك على " + phone + " في أقرب وقت.");
-    } catch (err) {
-      show("err", "مش عارفين نبعت الطلب دلوقتي. جرّب تاني بعد شوية.");
-    } finally {
-      btn.disabled = false;
-      btn.textContent = submitLabel;
-    }
   });
 })();
 </script>
