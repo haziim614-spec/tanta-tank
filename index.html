@@ -240,10 +240,103 @@ ul.why li::before{content:"";flex:0 0 auto;width:9px;height:9px;border-radius:50
 /* trust */
 .trust{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .trust div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تنظيف خزانات المياه في طنطا | غسيل وتعقيم خزانات الشرب</title>
+<meta name="description" content="طلب تنظيف خزانات المياه في طنطا: غسيل وتعقيم الخزانات العلوية والأرضية، أسعار استرشادية حسب حجم الخزان، وخطوات شغل واضحة. سيب طلبك وهنوصّلك بمقدّم خدمة متخصص في طنطا.">
+<meta name="theme-color" content="#0e6ba8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تنظيف خزانات المياه في طنطا">
+<meta property="og:description" content="غسيل وتعقيم خزانات الشرب العلوية والأرضية في طنطا. أسعار استرشادية حسب حجم الخزان، وطلب الخدمة في دقيقة.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<script>
+/* ==========================================================================
+   إعدادات الصفحة — كل حاجة بتتظبط من هنا، مفيش أرقام مكتوبة في أي مكان تاني
+   ==========================================================================
+   1) أول ما نلاقي مقدّم الخدمة، بنحط رقم الواتساب بتاعه في providerWhatsapp
+      (بصيغة دولية من غير + أو 00 — مثال: "201012345678").
+      ساعتها: زرار الواتساب بيظهر لوحده، والفورم بيبعت الطلب على واتساب المقدّم.
+   2) لو المقدّم عايز الطلبات على الإيميل بدل الواتساب، بنحط إيميله في providerEmail.
+   3) لحد ما المقدّم يتحدد: الرقم فاضي، زرار الواتساب مش بيظهر، والصفحة بتقول
+      «سيب رقمك وهنكلمك»، والطلبات بتتجمّع على interimInbox.
+   ========================================================================== */
+const CONFIG = {
+  providerWhatsapp: "",   // رقم واتساب المقدّم — فاضي دلوقتي (مفيش مقدّم لسه)
+  providerEmail: "",      // إيميل المقدّم — فاضي دلوقتي
+  interimInbox: "https://formsubmit.co/ajax/haziim614+tanta@gmail.com", // مستلم مؤقت للطلبات
+  subject: "طلب تنظيف خزان - طنطا"
+};
+</script>
+
+<style>
+:root{
+  --ink:#0c2531; --muted:#4c6a78; --brand:#0e6ba8; --brand-d:#0a5484;
+  --teal:#12a594; --bg:#f5fafc; --card:#ffffff; --line:#d9e8ef; --warn:#8a5a00;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); line-height:1.8; font-size:17px;
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  padding-bottom:84px;
+}
+img,svg{max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+h1,h2,h3{line-height:1.35;margin:0}
+p{margin:0}
+a{color:var(--brand-d)}
+
+.hero{background:linear-gradient(165deg,#0e6ba8 0%,#0f7fa8 55%,#12a594 100%);color:#fff;padding:30px 0 34px}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:600}
+.hero h1{font-size:clamp(26px,7vw,40px);font-weight:700;margin:14px 0 10px;letter-spacing:-.2px}
+.hero .lead{font-size:clamp(16px,4.2vw,18.5px);color:#e7f6ff;max-width:34em}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+  font-family:inherit;font-size:17px;font-weight:700;border-radius:14px;padding:14px 22px;text-decoration:none;transition:transform .12s ease, box-shadow .12s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:#fff;color:#0a5484;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.btn-wa{background:#25d366;color:#06301a}
+.btn-solid{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(14,107,168,.28)}
+
+section{padding:34px 0}
+.sec-head{margin-bottom:18px}
+.sec-head h2{font-size:clamp(21px,5.2vw,26px);font-weight:700}
+.sec-head p{color:var(--muted);margin-top:6px;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+
+.prices{display:grid;gap:12px}
+.price-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 17px}
+.price-row .t{font-weight:700;font-size:16.5px}
+.price-row .s{color:var(--muted);font-size:14px;margin-top:2px}
+.price-row .p{white-space:nowrap;font-weight:700;color:var(--brand-d);font-size:17px}
+.note{display:flex;gap:9px;background:#fff8e8;border:1px solid #f0dca8;color:var(--warn);
+  border-radius:14px;padding:13px 15px;font-size:14.5px;margin-top:14px}
+
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
+ol.steps li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 62px 14px 17px}
+ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:14px;top:13px;
+  width:34px;height:34px;border-radius:50%;background:#e6f4fa;color:var(--brand-d);
+  display:grid;place-items:center;font-weight:700;font-size:16px}
+ol.steps li b{display:block;font-size:16.5px}
+ol.steps li span{color:var(--muted);font-size:15px}
+
+ul.why{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+ul.why li{display:flex;gap:10px;font-size:16px}
+ul.why li::before{content:"";flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--teal);margin-top:11px}
+
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .trust b{display:block;font-size:16.5px}
 .trust span{color:var(--muted);font-size:14px}
 
-/* form */
 form{display:grid;gap:12px}
 label{display:block;font-weight:600;font-size:15.5px;margin-bottom:5px}
 input,select,textarea{width:100%;font-family:inherit;font-size:16.5px;color:var(--ink);
@@ -256,7 +349,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9fd0e8;outline-offset
 .form-msg.err{display:block;background:#fdecec;border:1px solid #f4c4c4;color:#8c2020}
 button[type=submit]{font-family:inherit}
 
-/* faq */
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
 details summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none}
 details summary::-webkit-details-marker{display:none}
@@ -264,12 +356,10 @@ details summary::after{content:"+";float:left;color:var(--brand);font-weight:700
 details[open] summary::after{content:"–"}
 details p{color:var(--muted);margin-top:8px;font-size:15.5px}
 
-/* footer */
 footer{background:#0b2330;color:#b9d2de;padding:26px 0 30px;font-size:14px}
 footer p{max-width:40em}
 footer .fine{color:#8fb0be;font-size:13px;margin-top:10px}
 
-/* sticky cta */
 .sticky{position:fixed;inset-inline:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);
   border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));
   display:flex;align-items:center;gap:12px;justify-content:space-between;backdrop-filter:blur(8px)}
@@ -289,9 +379,9 @@ footer .fine{color:#8fb0be;font-size:13px;margin-top:10px}
       طنطا · محافظة الغربية
     </span>
     <h1>تنظيف خزانات المياه في طنطا</h1>
-    <p class="lead">غسيل وتعقيم خزانات مياه الشرب العلوية والأرضية. سيب طلبك في دقيقة، وهنوصّلك بمقدّم خدمة متخصص في طنطا، والسعر بيتفق عليه قبل بدء الشغل.</p>
+    <p class="lead">غسيل وتعقيم خزانات مياه الشرب العلوية والأرضية. سيب طلبك في دقيقة، والسعر بيتفق عليه قبل بدء الشغل.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#request">اطلب تنظيف خزانك</a>
+      <a class="btn btn-primary" href="#request">سيب رقمك وهنكلمك</a>
       <a class="btn btn-ghost" href="#prices">شوف الأسعار</a>
     </div>
   </div>
@@ -387,7 +477,7 @@ footer .fine{color:#8fb0be;font-size:13px;margin-top:10px}
   <div class="wrap">
     <div class="sec-head">
       <h2>اطلب تنظيف خزانك</h2>
-      <p>اكتب اسمك ورقمك والمنطقة، وهنكلمك لتحديد المعاينة.</p>
+      <p id="form-intro">اكتب اسمك ورقمك والمنطقة، وهنكلمك لتحديد المعاينة.</p>
     </div>
 
     <div class="card">
@@ -439,8 +529,8 @@ footer .fine{color:#8fb0be;font-size:13px;margin-top:10px}
           <textarea id="notes" name="notes" rows="3" placeholder="مثال: الخزان فوق السطح ومحتاج سلم، أو الطلب مستعجل"></textarea>
         </div>
 
-        <button class="btn btn-solid" type="submit" id="submit-btn">ابعت الطلب</button>
-        <p class="hint">بنستخدم رقمك للتواصل بخصوص الطلب بس. مفيش رسايل تسويق.</p>
+        <button class="btn btn-solid" type="submit" id="submit-btn">سيب رقمك وهنكلمك</button>
+        <p class="hint" id="form-foot">بنستخدم رقمك للتواصل بخصوص الطلب بس. مفيش رسايل تسويق.</p>
         <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
       </form>
     </div>
@@ -484,32 +574,38 @@ footer .fine{color:#8fb0be;font-size:13px;margin-top:10px}
 
 <div class="sticky">
   <div class="txt"><b>تنظيف خزان في طنطا</b>رد خلال ٢٤ ساعة</div>
-  <a class="btn btn-solid" href="#request" id="sticky-cta">اطلب دلوقتي</a>
+  <a class="btn btn-solid" href="#request" id="sticky-cta">سيب رقمك</a>
 </div>
 
 <script>
-/* إعدادات الصفحة: أول ما رقم واتساب المقدّم يتحدد، اكتبه هنا (مثال: "2010xxxxxxxx") وهيظهر الزر لوحده. */
-const CONFIG = {
-  whatsapp: "",
-  formEndpoint: "https://formsubmit.co/ajax/haziim614+tanta@gmail.com",
-  subject: "طلب تنظيف خزان - طنطا"
-};
-
 (function () {
-  /* زرار واتساب: بيظهر بس لو فيه رقم حقيقي في CONFIG.whatsapp */
-  if (CONFIG.whatsapp) {
-    const row = document.querySelector(".cta-row");
+  const hasWa = !!CONFIG.providerWhatsapp;
+  const hasEmail = !!CONFIG.providerEmail;
+
+  /* لو فيه رقم مقدّم: زرار واتساب بيظهر في الهيرو وفي الشريط السفلي */
+  if (hasWa) {
+    const waHref = "https://wa.me/" + CONFIG.providerWhatsapp + "?text=" +
+      encodeURIComponent("السلام عليكم، عايز أستفسر عن تنظيف خزان مياه في طنطا");
+
     const a = document.createElement("a");
     a.className = "btn btn-wa";
-    a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" +
-      encodeURIComponent("السلام عليكم، عايز أستفسر عن تنظيف خزان مياه في طنطا");
+    a.href = waHref;
+    a.target = "_blank";
+    a.rel = "noopener";
     a.textContent = "واتساب";
-    row.appendChild(a);
+    document.querySelector(".cta-row").appendChild(a);
+
+    const sticky = document.getElementById("sticky-cta");
+    sticky.href = waHref;
+    sticky.target = "_blank";
+    sticky.rel = "noopener";
+    sticky.textContent = "واتساب";
   }
 
   const form = document.getElementById("lead-form");
   const msg = document.getElementById("form-msg");
   const btn = document.getElementById("submit-btn");
+  const submitLabel = btn.textContent;
 
   function show(kind, text) {
     msg.className = "form-msg " + kind;
@@ -522,39 +618,58 @@ const CONFIG = {
     const name = form.name.value.trim();
     const phone = form.phone.value.replace(/[^\d+]/g, "");
     const area = form.area.value;
+    const tank = form.tank.value || "مش متأكد";
+    const notes = form.notes.value.trim() || "—";
 
     if (name.length < 3) return show("err", "اكتب اسمك الأول.");
     if (!/^01[0125]\d{8}$/.test(phone)) return show("err", "رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.");
     if (!area) return show("err", "اختار المنطقة عشان نعرف نغطيها.");
 
+    /* ١) فيه مقدّم وله واتساب: الطلب بيتفتح على واتساب المقدّم جاهز للإرسال */
+    if (hasWa) {
+      const text =
+        "طلب تنظيف خزان مياه - طنطا" + "\n" +
+        "الاسم: " + name + "\n" +
+        "الموبايل: " + phone + "\n" +
+        "المنطقة: " + area + "\n" +
+        "حجم الخزان: " + tank + "\n" +
+        "ملاحظات: " + notes;
+      window.open("https://wa.me/" + CONFIG.providerWhatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+      show("ok", "فتحنا واتساب ومكتوب فيه طلبك. دوس إرسال وهنرد عليك.");
+      return;
+    }
+
+    /* ٢) فيه مقدّم وله إيميل: الطلب بيتبعت على إيميله */
+    /* ٣) مفيش مقدّم لسه: الطلبات بتتجمّع على المستلم المؤقت */
+    const endpoint = hasEmail ? CONFIG.providerEmail : CONFIG.interimInbox;
+    if (!endpoint) return show("err", "الخدمة لسه بتتجهّز. جرّب تاني بعد شوية.");
+
     btn.disabled = true;
     btn.textContent = "بنبعت...";
 
-    const payload = {
-      _subject: CONFIG.subject,
-      _template: "table",
-      الاسم: name,
-      الموبايل: phone,
-      المنطقة: area,
-      "حجم الخزان": form.tank.value || "مش متأكد",
-      ملاحظات: form.notes.value.trim() || "—",
-      المصدر: "صفحة طنطا"
-    };
-
     try {
-      const res = await fetch(CONFIG.formEndpoint, {
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          _subject: CONFIG.subject,
+          _template: "table",
+          الاسم: name,
+          الموبايل: phone,
+          المنطقة: area,
+          "حجم الخزان": tank,
+          ملاحظات: notes,
+          المصدر: "صفحة طنطا"
+        })
       });
       if (!res.ok) throw new Error("bad status " + res.status);
       form.reset();
-      show("ok", "وصلنا طلبك. هنكلمك على " + phone + " في أقرب وقت (خلال ٢٤ ساعة).");
+      show("ok", "وصلنا طلبك. هنكلمك على " + phone + " في أقرب وقت.");
     } catch (err) {
-      show("err", "مش عارفين نبعت الطلب دلوقتي. جرّب تاني بعد شوية، أو ابعتلنا رسالة على واتساب لو الرقم ظاهر فوق.");
+      show("err", "مش عارفين نبعت الطلب دلوقتي. جرّب تاني بعد شوية.");
     } finally {
       btn.disabled = false;
-      btn.textContent = "ابعت الطلب";
+      btn.textContent = submitLabel;
     }
   });
 })();
