@@ -298,6 +298,64 @@ a{color:var(--brand-d)}
 .hero .lead{font-size:clamp(16px,4.2vw,18.5px);color:#e7f6ff;max-width:34em}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تنظيف خزانات المياه في طنطا | غسيل وتعقيم خزانات الشرب</title>
+<meta name="description" content="طلب تنظيف خزانات المياه في طنطا: غسيل وتعقيم الخزانات العلوية والأرضية، أسعار استرشادية حسب حجم الخزان، وخطوات شغل واضحة. سيب طلبك وهنوصّلك بمقدّم خدمة متخصص في طنطا.">
+<meta name="theme-color" content="#0e6ba8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تنظيف خزانات المياه في طنطا">
+<meta property="og:description" content="غسيل وتعقيم خزانات الشرب العلوية والأرضية في طنطا. أسعار استرشادية حسب حجم الخزان، وطلب الخدمة في دقيقة.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<script>
+/* ==========================================================================
+   إعدادات الصفحة — كل حاجة بتتظبط من هنا، مفيش أرقام مكتوبة في أي مكان تاني
+   ==========================================================================
+   1) أول ما نلاقي مقدّم الخدمة، بنحط رقم الواتساب بتاعه في providerWhatsapp
+      (بصيغة دولية من غير + أو 00 — مثال: "201012345678").
+      ساعتها: زرار الواتساب بيظهر لوحده، والفورم بيبعت الطلب على واتساب المقدّم.
+   2) لو المقدّم عايز الطلبات على الإيميل بدل الواتساب، بنحط إيميله في providerEmail.
+   3) لحد ما المقدّم يتحدد: الرقم فاضي، زرار الواتساب مش بيظهر، والصفحة بتقول
+      «سيب رقمك وهنكلمك»، والطلبات بتتجمّع على interimInbox.
+   ========================================================================== */
+const CONFIG = {
+  providerWhatsapp: "",   // رقم واتساب المقدّم — فاضي دلوقتي (مفيش مقدّم لسه)
+  providerEmail: "",      // إيميل المقدّم — فاضي دلوقتي
+  interimInbox: "https://formsubmit.co/ajax/57e0669d9c13c3dc19f6f9bc5db69a45", // مستلم مؤقت للطلبات
+  subject: "طلب تنظيف خزان - طنطا"
+};
+</script>
+
+<style>
+:root{
+  --ink:#0c2531; --muted:#4c6a78; --brand:#0e6ba8; --brand-d:#0a5484;
+  --teal:#12a594; --bg:#f5fafc; --card:#ffffff; --line:#d9e8ef; --warn:#8a5a00;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); line-height:1.8; font-size:17px;
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  padding-bottom:84px;
+}
+img,svg{max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+h1,h2,h3{line-height:1.35;margin:0}
+p{margin:0}
+a{color:var(--brand-d)}
+
+.hero{background:linear-gradient(165deg,#0e6ba8 0%,#0f7fa8 55%,#12a594 100%);color:#fff;padding:30px 0 34px}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:600}
+.hero h1{font-size:clamp(26px,7vw,40px);font-weight:700;margin:14px 0 10px;letter-spacing:-.2px}
+.hero .lead{font-size:clamp(16px,4.2vw,18.5px);color:#e7f6ff;max-width:34em}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
   font-family:inherit;font-size:17px;font-weight:700;border-radius:14px;padding:14px 22px;text-decoration:none;transition:transform .12s ease, box-shadow .12s ease}
 .btn:active{transform:translateY(1px)}
 .btn-primary{background:#fff;color:#0a5484;box-shadow:0 6px 18px rgba(0,0,0,.16)}
@@ -663,6 +721,8 @@ footer .fine{color:#8fb0be;font-size:13px;margin-top:10px}
         })
       });
       if (!res.ok) throw new Error("bad status " + res.status);
+      const data = await res.json().catch(function () { return {}; });
+      if (String(data.success) === "false") throw new Error(data.message || "rejected");
       form.reset();
       show("ok", "وصلنا طلبك. هنكلمك على " + phone + " في أقرب وقت.");
     } catch (err) {
